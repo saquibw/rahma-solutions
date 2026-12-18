@@ -24,15 +24,20 @@ const others = ventures.filter((o) => o.slug !== v.slug);
   <section class="container venture-body" style={`--v: ${v.accent}`}>
     <div class="prose">
       <p>{v.summary}</p>
-      <ul class="checklist" style="list-style:none;padding:0">
-        {v.points.map((p) => <li><Icon name="Check" size={20} /><span>{p}</span></li>)}
-      </ul>
+      {v.points.length > 0 && (
+        <ul class="checklist" style="list-style:none;padding:0">
+          {v.points.map((p) => <li><Icon name="Check" size={20} /><span>{p}</span></li>)}
+        </ul>
+      )}
+      {v.url && (
+        <p><a href={v.url} rel="noopener">{v.url.replace(/^https?:\/\/(www\.)?/, '')}</a></p>
+      )}
     </div>
     <aside class="side-card">
       {v.url ? (
         <>
           <h2>Visit {v.name}</h2>
-          <p>{v.name} has its own website.</p>
+          <p>{v.name} has its own website, with everything about the product.</p>
           <a class="btn btn-primary btn-block" href={v.url} rel="noopener">Go to {v.name} <Icon name="ArrowUpRight" size={18} /></a>
         </>
       ) : (

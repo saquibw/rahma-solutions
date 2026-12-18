@@ -1,8 +1,8 @@
 // One entry per venture. Add a new idea by copying an entry:
 // it appears on the home page grid and gets its own page at /ventures/<slug>.
 //
-// NOTE: the AponCare and KeuJaben descriptions are placeholders written from the
-// names alone. Replace them with the real product descriptions.
+// `points` is optional: leave it empty to show only the summary.
+// Set `url` when a venture has its own site: its card and page then link out to it.
 
 export type Status = 'live' | 'beta' | 'building' | 'idea';
 
@@ -33,37 +33,30 @@ export const ventures: Venture[] = [
     slug: 'aponcare',
     name: 'AponCare',
     nameBn: 'আপনকেয়ার',
-    status: 'building',
+    status: 'live',
     area: 'care',
     accent: '#0f9d8a',
     icon: 'HeartHandshake',
-    tagline: 'Care for the people closest to you.',
-    taglineBn: 'আপনজনের যত্ন, সহজে।',
-    summary:
-      'AponCare helps families in Bangladesh arrange and keep track of care for the people they love, from anywhere.',
-    points: [
-      'Built for families, including those living abroad',
-      'Simple enough for every generation to use',
-      'Designed around trust and privacy',
-    ],
+    tagline: 'Care Beyond Distance.',
+    taglineBn: 'দূরত্ব ছাড়িয়ে যত্ন।',
+    summary: 'AponCare is our care venture: Care Beyond Distance. Visit apon.care to see what it offers.',
+    points: [],
+    url: 'https://www.apon.care',
   },
   {
     slug: 'keujaben',
     name: 'KeuJaben',
     nameBn: 'কেউ যাবেন',
-    status: 'building',
+    status: 'live',
     area: 'mobility',
     accent: '#e0832b',
     icon: 'Route',
+    // TODO: replace with KeuJaben's own tagline (the one below is a placeholder).
     tagline: 'Going the same way? Go together.',
     taglineBn: 'একই পথে? একসাথে চলুন।',
-    summary:
-      'KeuJaben connects people travelling the same way, so journeys cost less and nobody has to travel alone.',
-    points: [
-      'Find people heading your way',
-      'Share the trip and the cost',
-      'Community-first and safety-minded',
-    ],
+    summary: 'KeuJaben is our mobility and community venture. Visit keujaben.com to see what it offers.',
+    points: [],
+    url: 'https://www.keujaben.com',
   },
   {
     slug: 'trade',
