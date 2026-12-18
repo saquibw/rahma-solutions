@@ -38,7 +38,7 @@ export const ventures: Venture[] = [
     accent: '#0f9d8a',
     icon: 'HeartHandshake',
     tagline: 'Care Beyond Distance.',
-    taglineBn: 'দূরত্ব ছাড়িয়ে যত্ন।',
+    taglineBn: 'যত্ন, দূরে থেকেও।',
     summary: 'AponCare is our care venture: Care Beyond Distance. Visit apon.care to see what it offers.',
     points: [],
     url: 'https://www.apon.care',
