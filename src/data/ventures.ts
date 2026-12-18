@@ -51,9 +51,8 @@ export const ventures: Venture[] = [
     area: 'mobility',
     accent: '#e0832b',
     icon: 'Route',
-    // TODO: replace with KeuJaben's own tagline (the one below is a placeholder).
-    tagline: 'Going the same way? Go together.',
-    taglineBn: 'একই পথে? একসাথে চলুন।',
+    tagline: 'Anyone going?',
+    taglineBn: 'কেউ যাবেন?',
     summary: 'KeuJaben is our mobility and community venture. Visit keujaben.com to see what it offers.',
     points: [],
     url: 'https://www.keujaben.com',
