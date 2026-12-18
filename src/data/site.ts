@@ -1,7 +1,7 @@
 // Company-wide facts. Edit here; every page reads from this file.
 export const site = {
   name: 'Rahma Solutions',
-  nameBn: 'রহমা সলিউশনস',
+  nameBn: 'রাহমা সলিউশনস',
   url: 'https://rahmasolutions.com',
   email: 'rahmasolutions04@gmail.com',
   // Digits only, with country code, e.g. '8801XXXXXXXXX'. Leave empty to hide WhatsApp.
