@@ -9,7 +9,7 @@ export const t = {
       title: 'Building everyday technology, ',
       titleEm: 'with care.',
       lead:
-        'Rahma Solutions is a small studio that builds and runs its own products: tools for care, getting around, and trade, made for the people of Bangladesh and beyond.',
+        'We build and run our own technology products for care, getting around, and trade, to make everyday life easier for people in Bangladesh and beyond.',
       primary: 'See our ventures',
       secondary: 'Work with us',
       stackLabel: 'Our ventures',
@@ -69,7 +69,7 @@ export const t = {
       title: 'দৈনন্দিন জীবনের প্রযুক্তি, ',
       titleEm: 'যত্নের সাথে।',
       lead:
-        'রাহমা সলিউশনস একটি ছোট স্টুডিও, যারা নিজেদের পণ্য তৈরি ও পরিচালনা করে: যত্ন, যাতায়াত ও বাণিজ্যের জন্য প্রযুক্তি, বাংলাদেশ ও তার বাইরের মানুষের জন্য।',
+        'আমরা যত্ন, যাতায়াত ও বাণিজ্যের জন্য নিজস্ব প্রযুক্তি পণ্য তৈরি ও পরিচালনা করি, যাতে বাংলাদেশ ও তার বাইরের মানুষের দৈনন্দিন জীবন আরও সহজ হয়।',
       primary: 'আমাদের উদ্যোগ দেখুন',
       secondary: 'একসাথে কাজ করুন',
       stackLabel: 'আমাদের উদ্যোগ',
