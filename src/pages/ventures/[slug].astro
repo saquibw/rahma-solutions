@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { ventures, statusLabel, areas, type Venture } from '../../data/ventures';
+
+export function getStaticPaths() {
+  return ventures.map((v) => ({ params: { slug: v.slug }, props: { v } }));
+}
+const { v } = Astro.props as { v: Venture };
+const area = areas.find((a) => a.id === v.area);
+const others = ventures.filter((o) => o.slug !== v.slug);
+---
+<Base title={v.name} description={`${v.name}: ${v.tagline} ${v.summary}`}>
+  <section class="page-head venture-hero" style={`--v: ${v.accent}`}>
+    <div class="container">
+      <a class="back-link" href="/#ventures"><Icon name="ArrowLeft" size={18} /> All ventures</a>
+      <span class="venture-icon"><Icon name={v.icon} size={30} /></span>
+      <div class="venture-meta"><span class="eyebrow">{area?.en}</span><span class={`status status-${v.status}`}>{statusLabel[v.status].en}</span></div>
+      <h1>{v.name}</h1>
+      <p class="lead">{v.tagline}</p>
+    </div>
+  </section>
+
+  <section class="container venture-body" style={`--v: ${v.accent}`}>
+    <div class="prose">
+      <p>{v.summary}</p>
+      <ul class="checklist" style="list-style:none;padding:0">
+        {v.points.map((p) => <li><Icon name="Check" size={20} /><span>{p}</span></li>)}
+      </ul>
+    </div>
+    <aside class="side-card">
+      {v.url ? (
+        <>
+          <h2>Visit {v.name}</h2>
+          <p>{v.name} has its own website.</p>
+          <a class="btn btn-primary btn-block" href={v.url} rel="noopener">Go to {v.name} <Icon name="ArrowUpRight" size={18} /></a>
+        </>
+      ) : (
+        <>
+          <h2>{v.status === 'live' ? `Work with ${v.name}` : `Follow ${v.name}`}</h2>
+          <p>{v.status === 'live'
+            ? 'Sourcing, wholesale or marketplace questions go to the same team.'
+            : `${v.name} is still being built. Tell us if you'd like early access, or want to partner with us on it.`}</p>
+          <a class="btn btn-primary btn-block" href="/contact/">Get in touch <Icon name="ArrowRight" size={18} /></a>
+        </>
+      )}
+    </aside>
+  </section>
+
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <h2 class="h2" style="font-size:1.75rem;margin-bottom:24px">Also from Rahma Solutions</h2>
+      <div class="venture-grid">
+        {others.map((o) => (
+          <a class="venture-card" href={`/ventures/${o.slug}/`} style={`--v: ${o.accent}; min-height: 0`}>
+            <div class="venture-top" style="margin-bottom:16px">
+              <span class="venture-icon"><Icon name={o.icon} size={22} /></span>
+              <span class={`status status-${o.status}`}>{statusLabel[o.status].en}</span>
+            </div>
+            <h3>{o.name}</h3>
+            <p class="venture-tagline">{o.tagline}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

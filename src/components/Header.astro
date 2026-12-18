@@ -1,0 +1,62 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { t, type Lang } from '../i18n/strings';
+import { site } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const home = lang === 'bn' ? '/bn/' : '/';
+const path = Astro.url.pathname;
+const links = [
+  { href: `${home}#ventures`, label: s.nav.ventures },
+  { href: '/about/', label: s.nav.about },
+  { href: '/contact/', label: s.nav.contact },
+];
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={home} class="brand" aria-label={`${site.name}, home`}>
+      <Logo />
+      <span class="brand-name">{lang === 'bn' ? site.nameBn : site.name}</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={path.startsWith(l.href) && l.href !== '/' ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+      <a class="lang-switch" href={s.langSwitch.href} lang={lang === 'en' ? 'bn' : 'en'} hreflang={lang === 'en' ? 'bn' : 'en'}>
+        <Icon name="Languages" size={18} /> {s.langSwitch.label}
+      </a>
+      <a class="btn btn-primary btn-sm" href="/contact/">{s.nav.cta}</a>
+    </nav>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-open={s.nav.menu} data-close={s.nav.close}>
+      <span class="menu-open"><Icon name="Menu" size={22} /></span>
+      <span class="menu-close"><Icon name="X" size={22} /></span>
+      <span class="sr-only">{s.nav.menu}</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      document.body.classList.toggle('nav-open', open);
+      btn.querySelector('.sr-only')!.textContent = open ? btn.dataset.close! : btn.dataset.open!;
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  }
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

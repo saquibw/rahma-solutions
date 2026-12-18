@@ -1,0 +1,14 @@
+---
+// Icons are inlined at build time from lucide-static: no CDN, nothing to fail at runtime.
+import * as icons from 'lucide-static';
+interface Props { name: string; size?: number; class?: string; label?: string }
+const { name, size = 20, class: cls = '', label } = Astro.props;
+const raw = (icons as Record<string, string>)[name];
+if (!raw) throw new Error(`Unknown icon: ${name}`);
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+const svg = raw
+  .replace(/\swidth="24"/, ` width="${size}"`)
+  .replace(/\sheight="24"/, ` height="${size}"`)
+  .replace(/class="[^"]*"/, `class="icon ${cls}" ${a11y}`);
+---
+<Fragment set:html={svg} />

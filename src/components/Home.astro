@@ -1,0 +1,121 @@
+---
+import Icon from './Icon.astro';
+import VentureCard from './VentureCard.astro';
+import { t, type Lang } from '../i18n/strings';
+import { ventures, areas, statusLabel } from '../data/ventures';
+import { site } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="hero-eyebrow"><span class="dot"></span>{s.hero.eyebrow}</p>
+      <h1>{s.hero.title}<em>{s.hero.titleEm}</em></h1>
+      <p class="lead">{s.hero.lead}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#ventures">{s.hero.primary} <Icon name="ArrowRight" size={18} /></a>
+        <a class="btn btn-ghost" href="/contact/">{s.hero.secondary}</a>
+      </div>
+    </div>
+    <div class="stack" aria-label={s.hero.stackLabel}>
+      <p class="stack-label">{s.hero.stackLabel}</p>
+      {ventures.map((v) => (
+        <a class="stack-item" href={`/ventures/${v.slug}/`} style={`--v: ${v.accent}`}>
+          <span class="venture-icon"><Icon name={v.icon} size={22} /></span>
+          <span>
+            <strong>{lang === 'bn' && v.nameBn ? v.nameBn : v.name}</strong>
+            <span class="t">{lang === 'bn' ? v.taglineBn : v.tagline}</span>
+          </span>
+          <span class={`status status-${v.status}`}>{statusLabel[v.status][lang]}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="meaning" aria-label={s.meaning.word}>
+  <div class="container">
+    <span class="word" lang={lang}>{s.meaning.word}<small lang={lang === 'en' ? 'bn' : 'en'}>{s.meaning.wordAlt}</small></span>
+    <p>{s.meaning.text}</p>
+  </div>
+</section>
+
+<section class="section" id="ventures">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{s.ventures.eyebrow}</span>
+      <h2 class="h2">{s.ventures.title}</h2>
+      <p class="lead">{s.ventures.lead}</p>
+    </div>
+    <div class="venture-grid">
+      {ventures.map((v) => <VentureCard v={v} lang={lang} learn={s.ventures.learn} />)}
+      <a class="venture-card idea" href="/contact/">
+        <div class="venture-top"><span class="venture-icon"><Icon name="Lightbulb" size={24} /></span></div>
+        <h3>{s.ventures.ideaTitle}</h3>
+        <p class="venture-tagline">{s.ventures.ideaText}</p>
+        <span class="venture-link" style="color: var(--accent-ink)">{s.ventures.ideaCta} <Icon name="ArrowRight" size={18} /></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{s.areas.eyebrow}</span>
+      <h2 class="h2">{s.areas.title}</h2>
+    </div>
+    <div class="area-grid">
+      {areas.map((a) => (
+        <div class="area">
+          <span class="icon-wrap"><Icon name={a.icon} size={24} /></span>
+          <h3>{a[lang]}</h3>
+          <p>{lang === 'bn' ? a.textBn : a.textEn}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{s.principles.eyebrow}</span>
+      <h2 class="h2">{s.principles.title}</h2>
+    </div>
+    <div class="principles">
+      {s.principles.items.map((p) => (
+        <div class="principle">
+          <Icon name={p.icon} size={28} />
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="container" aria-labelledby="trust-h">
+  <div class="trust">
+    <h2 id="trust-h"><Icon name="ShieldCheck" size={26} />{s.trust.title}</h2>
+    <dl>
+      <div><dt>{s.trust.license}</dt><dd>{site.tradeLicense}</dd></div>
+      <div><dt>{s.trust.regulator}</dt><dd>{site.regulator}</dd></div>
+      <div><dt>{s.trust.based}</dt><dd>{lang === 'bn' ? site.addressBn : site.address}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom: 0">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>{s.cta.title}</h2>
+        <p>{s.cta.text}</p>
+      </div>
+      <a class="btn btn-light" href="/contact/">{s.cta.button} <Icon name="ArrowRight" size={18} /></a>
+    </div>
+  </div>
+</section>

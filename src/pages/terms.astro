@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Terms of use" description="Terms of use for the Rahma Solutions website.">
+  <section class="page-head"><div class="container"><span class="eyebrow">Legal</span><h1>Terms of use</h1><p class="legal-meta">Last updated: 18 December 2026</p></div></section>
+  <section class="container">
+    <div class="prose">
+      <p>These terms cover your use of this website, {site.url}, operated by {site.name}. Each of our products has its own terms, which apply when you use that product.</p>
+      <h2>Information on this site</h2>
+      <p>We describe our company and our ventures as accurately as we can. Products marked "In development" are not yet available, and their features may change before launch.</p>
+      <h2>Content</h2>
+      <p>The text, logos and design of this site belong to {site.name} unless stated otherwise. Please do not copy them for commercial use without our permission.</p>
+      <h2>Links</h2>
+      <p>We are not responsible for the content of other websites we link to.</p>
+      <h2>Liability</h2>
+      <p>This site is provided "as is". To the extent permitted by the laws of Bangladesh, we are not liable for losses arising from use of the site.</p>
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of Bangladesh.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>

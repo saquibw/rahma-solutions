@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import { t, type Lang } from '../i18n/strings';
+import { site } from '../data/site';
+import { ventures } from '../data/ventures';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const home = lang === 'bn' ? '/bn/' : '/';
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href={home} class="brand brand-light">
+        <Logo />
+        <span class="brand-name">{lang === 'bn' ? site.nameBn : site.name}</span>
+      </a>
+      <p>{s.footer.tagline}</p>
+      <p class="footer-legal-line">
+        {s.trust.license}: {site.tradeLicense}<br />
+        {site.regulator}
+      </p>
+    </div>
+    <div>
+      <h2 class="footer-h">{s.footer.ventures}</h2>
+      <ul>{ventures.map((v) => <li><a href={`/ventures/${v.slug}/`}>{v.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2 class="footer-h">{s.footer.company}</h2>
+      <ul>
+        <li><a href="/about/">{s.nav.about}</a></li>
+        <li><a href="/contact/">{s.nav.contact}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">{s.footer.legal}</h2>
+      <ul>
+        <li><a href="/privacy/">{s.footer.privacy}</a></li>
+        <li><a href="/terms/">{s.footer.terms}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; {new Date().getFullYear()} {site.name}. {s.footer.rights}</span>
+    <a href={s.langSwitch.href}>{s.langSwitch.label}</a>
+  </div>
+</footer>

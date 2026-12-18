@@ -1,0 +1,83 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { ventures } from '../data/ventures';
+---
+<form class="contact-form" id="contact-form" data-key={site.formAccessKey} data-email={site.email} novalidate>
+  <div class="field">
+    <label for="cf-name">Your name</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required />
+  </div>
+  <div class="field">
+    <label for="cf-email">Email</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="field">
+    <label for="cf-topic">What is it about?</label>
+    <select id="cf-topic" name="topic">
+      <option>General / partnership</option>
+      {ventures.map((v) => <option>{v.name}</option>)}
+      <option>IT services</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="5" required></textarea>
+  </div>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <button class="btn btn-primary btn-block" type="submit">
+    <Icon name="Send" size={18} /> <span class="btn-label">Send message</span>
+  </button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector('.form-status') as HTMLElement;
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const label = btn.querySelector('.btn-label') as HTMLElement;
+    const show = (msg: string, kind: 'ok' | 'err') => {
+      status.textContent = msg;
+      status.dataset.kind = kind;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const data = new FormData(form);
+      if (data.get('botcheck')) return;
+      const key = form.dataset.key;
+      const to = form.dataset.email!;
+
+      // No form service configured yet: hand the message to the visitor's email app.
+      if (!key) {
+        const subject = `[${data.get('topic')}] Message from ${data.get('name')}`;
+        const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        show(`Your email app should open with the message ready to send. If it doesn't, write to ${to}.`, 'ok');
+        return;
+      }
+
+      btn.disabled = true;
+      label.textContent = 'Sending…';
+      try {
+        data.append('access_key', key);
+        data.append('subject', `[${data.get('topic')}] Website message from ${data.get('name')}`);
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.message || 'Failed');
+        form.reset();
+        show('Thank you. Your message has reached us and we will reply by email.', 'ok');
+      } catch {
+        show(`Sorry, your message could not be sent. Please email us directly at ${to}.`, 'err');
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Send message';
+      }
+    });
+  }
+</script>

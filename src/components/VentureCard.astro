@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { statusLabel, type Venture } from '../data/ventures';
+import type { Lang } from '../i18n/strings';
+interface Props { v: Venture; lang: Lang; learn: string }
+const { v, lang, learn } = Astro.props;
+---
+<a class="venture-card" href={`/ventures/${v.slug}/`} style={`--v: ${v.accent}`}>
+  <div class="venture-top">
+    <span class="venture-icon"><Icon name={v.icon} size={24} /></span>
+    <span class={`status status-${v.status}`}>{statusLabel[v.status][lang]}</span>
+  </div>
+  <h3>{lang === 'bn' && v.nameBn ? v.nameBn : v.name}</h3>
+  <p class="venture-tagline">{lang === 'bn' ? v.taglineBn : v.tagline}</p>
+  <span class="venture-link">{learn} <Icon name="ArrowRight" size={18} /></span>
+</a>

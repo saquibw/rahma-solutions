@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy policy" description="How Rahma Solutions handles personal information on this website.">
+  <section class="page-head"><div class="container"><span class="eyebrow">Legal</span><h1>Privacy policy</h1><p class="legal-meta">Last updated: 18 December 2026</p></div></section>
+  <section class="container">
+    <div class="prose">
+      <p>This policy explains how {site.name} ("we") handles personal information collected through this website, {site.url}. Each of our products (such as AponCare and KeuJaben) has its own privacy policy covering that product.</p>
+      <h2>What we collect</h2>
+      <ul>
+        <li><strong>Messages you send us.</strong> When you use the contact form or email us, we receive your name, email address and the content of your message.</li>
+        <li><strong>Basic server logs.</strong> Our hosting provider may record technical data such as your IP address and browser type to keep the site secure and working.</li>
+      </ul>
+      <p>This website does not use advertising or tracking cookies.</p>
+      <h2>How we use it</h2>
+      <p>We use your message only to reply to you and to handle your inquiry. We do not sell your information or use it for unrelated marketing.</p>
+      <h2>Who processes it</h2>
+      <p>Contact-form messages may pass through a form-delivery service before reaching our inbox, and our email is hosted by an email provider. These services process the data only to deliver it to us.</p>
+      <h2>How long we keep it</h2>
+      <p>We keep correspondence for as long as needed to deal with your inquiry and any follow-up, and then delete it.</p>
+      <h2>Your choices</h2>
+      <p>You can ask us to show, correct or delete the information we hold about you by writing to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <h2>Contact</h2>
+      <p>{site.name}, {site.address}. Trade license {site.tradeLicense}.</p>
+    </div>
+  </section>
+</Base>
